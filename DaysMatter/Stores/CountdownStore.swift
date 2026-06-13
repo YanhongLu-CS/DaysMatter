@@ -4,12 +4,18 @@ import Foundation
 final class CountdownStore: ObservableObject {
     @Published private(set) var events: [CountdownEvent] = [] {
         didSet {
-            save()
+            saveEvents()
+        }
+    }
+    @Published private(set) var plans: [PlanItem] = [] {
+        didSet {
+            savePlans()
         }
     }
     @Published private var currentDate = Date()
 
     private let userDefaultsKey = "countdown.events.v1"
+    private let plansUserDefaultsKey = "plans.items.v1"
     private let calendar = Calendar.current
     private var refreshTimer: Timer?
 
@@ -34,6 +40,14 @@ final class CountdownStore: ObservableObject {
 
     var nearestEvent: CountdownEvent? {
         sortedEvents.first
+    }
+
+    var todayPlans: [PlanItem] {
+        sortedPlans(for: .daily).filter { calendar.isDateInToday($0.date) }
+    }
+
+    var upcomingLongTermPlans: [PlanItem] {
+        sortedPlans(for: .longTerm).filter { !$0.isCompleted }.prefix(5).map { $0 }
     }
 
     var menuBarTitle: String {
@@ -113,7 +127,54 @@ final class CountdownStore: ObservableObject {
         events.removeAll { ids.contains($0.id) }
     }
 
+    func sortedPlans(for kind: PlanKind) -> [PlanItem] {
+        plans
+            .filter { $0.kind == kind }
+            .sorted {
+                if $0.isCompleted != $1.isCompleted {
+                    return !$0.isCompleted
+                }
+
+                return $0.date < $1.date
+            }
+    }
+
+    func add(_ plan: PlanItem) {
+        plans.append(plan)
+    }
+
+    func update(_ plan: PlanItem) {
+        guard let index = plans.firstIndex(where: { $0.id == plan.id }) else {
+            return
+        }
+
+        plans[index] = plan
+    }
+
+    func toggleCompletion(for plan: PlanItem) {
+        guard let index = plans.firstIndex(where: { $0.id == plan.id }) else {
+            return
+        }
+
+        plans[index].isCompleted.toggle()
+    }
+
+    func delete(_ plan: PlanItem) {
+        plans.removeAll { $0.id == plan.id }
+    }
+
+    func deletePlans(at offsets: IndexSet, kind: PlanKind) {
+        let sorted = sortedPlans(for: kind)
+        let ids = offsets.map { sorted[$0].id }
+        plans.removeAll { ids.contains($0.id) }
+    }
+
     private func load() {
+        loadEvents()
+        loadPlans()
+    }
+
+    private func loadEvents() {
         guard
             let data = UserDefaults.standard.data(forKey: userDefaultsKey),
             let decoded = try? JSONDecoder().decode([CountdownEvent].self, from: data)
@@ -125,12 +186,32 @@ final class CountdownStore: ObservableObject {
         events = decoded
     }
 
-    private func save() {
+    private func loadPlans() {
+        guard
+            let data = UserDefaults.standard.data(forKey: plansUserDefaultsKey),
+            let decoded = try? JSONDecoder().decode([PlanItem].self, from: data)
+        else {
+            plans = Self.samplePlans
+            return
+        }
+
+        plans = decoded
+    }
+
+    private func saveEvents() {
         guard let encoded = try? JSONEncoder().encode(events) else {
             return
         }
 
         UserDefaults.standard.set(encoded, forKey: userDefaultsKey)
+    }
+
+    private func savePlans() {
+        guard let encoded = try? JSONEncoder().encode(plans) else {
+            return
+        }
+
+        UserDefaults.standard.set(encoded, forKey: plansUserDefaultsKey)
     }
 
     private static var sampleEvents: [CountdownEvent] {
@@ -144,6 +225,23 @@ final class CountdownStore: ObservableObject {
                 title: "Started SwiftUI",
                 targetDate: Calendar.current.date(byAdding: .day, value: -12, to: Date()) ?? Date(),
                 type: .countUp
+            )
+        ]
+    }
+
+    private static var samplePlans: [PlanItem] {
+        [
+            PlanItem(
+                title: "Review today's priorities",
+                note: "Keep the list small and realistic.",
+                date: Date(),
+                kind: .daily
+            ),
+            PlanItem(
+                title: "Ship the first menu bar app version",
+                note: "Polish core flows before adding advanced reminders.",
+                date: Calendar.current.date(byAdding: .month, value: 1, to: Date()) ?? Date(),
+                kind: .longTerm
             )
         ]
     }

@@ -2,6 +2,70 @@ import SwiftUI
 
 struct EventListView: View {
     @ObservedObject var store: CountdownStore
+
+    @State private var selectedSection: SettingsSection = .events
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Picker("Section", selection: $selectedSection) {
+                ForEach(SettingsSection.allCases) { section in
+                    Label(section.title, systemImage: section.systemImage).tag(section)
+                }
+            }
+            .pickerStyle(.segmented)
+            .padding()
+
+            Divider()
+
+            selectedView
+        }
+    }
+
+    @ViewBuilder
+    private var selectedView: some View {
+        switch selectedSection {
+        case .events:
+            CountdownEventListView(store: store)
+        case .daily:
+            PlanListView(store: store, kind: .daily)
+        case .longTerm:
+            PlanListView(store: store, kind: .longTerm)
+        }
+    }
+}
+
+private enum SettingsSection: String, CaseIterable, Identifiable {
+    case events
+    case daily
+    case longTerm
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .events:
+            return "Events"
+        case .daily:
+            return "Daily"
+        case .longTerm:
+            return "Long-Term"
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .events:
+            return "calendar"
+        case .daily:
+            return "checklist"
+        case .longTerm:
+            return "map"
+        }
+    }
+}
+
+private struct CountdownEventListView: View {
+    @ObservedObject var store: CountdownStore
     @State private var selectedEventID: CountdownEvent.ID?
     @State private var isShowingEditor = false
     @State private var editingEvent: CountdownEvent?

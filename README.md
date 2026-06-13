@@ -8,13 +8,17 @@ A native macOS menu bar countdown app built with Swift and SwiftUI.
 - Shows the nearest event in the menu bar, such as `D-23`.
 - Shows a dropdown panel with countdown and count-up events.
 - Supports adding, editing, and deleting events.
+- Adds daily plans and long-term plans with completion status, dates, and notes.
 - Persists event data locally in `UserDefaults` as JSON.
 - Uses a small MVVM structure:
   - `CountdownEvent`
+  - `PlanItem`
   - `CountdownStore`
   - `MenuBarView`
   - `EventListView`
   - `EditEventView`
+  - `PlanListView`
+  - `EditPlanItemView`
 
 ## Build and Run in Xcode
 

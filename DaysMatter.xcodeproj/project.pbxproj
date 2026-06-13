@@ -14,6 +14,9 @@
 		1A0000050000000000000001 /* EventListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0001050000000000000001 /* EventListView.swift */; };
 		1A0000060000000000000001 /* EditEventView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0001060000000000000001 /* EditEventView.swift */; };
 		1A0000070000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A0001070000000000000001 /* Assets.xcassets */; };
+		1A0000080000000000000001 /* PlanItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0001100000000000000001 /* PlanItem.swift */; };
+		1A0000090000000000000001 /* PlanListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0001110000000000000001 /* PlanListView.swift */; };
+		1A0000100000000000000001 /* EditPlanItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0001120000000000000001 /* EditPlanItemView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,6 +29,9 @@
 		1A0001070000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1A0001080000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1A0001090000000000000001 /* DaysMatter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DaysMatter.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A0001100000000000000001 /* PlanItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanItem.swift; sourceTree = "<group>"; };
+		1A0001110000000000000001 /* PlanListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanListView.swift; sourceTree = "<group>"; };
+		1A0001120000000000000001 /* EditPlanItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditPlanItemView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -72,6 +78,7 @@
 			isa = PBXGroup;
 			children = (
 				1A0001020000000000000001 /* CountdownEvent.swift */,
+				1A0001100000000000000001 /* PlanItem.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -90,6 +97,8 @@
 				1A0001040000000000000001 /* MenuBarView.swift */,
 				1A0001050000000000000001 /* EventListView.swift */,
 				1A0001060000000000000001 /* EditEventView.swift */,
+				1A0001110000000000000001 /* PlanListView.swift */,
+				1A0001120000000000000001 /* EditPlanItemView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -169,6 +178,9 @@
 				1A0000040000000000000001 /* MenuBarView.swift in Sources */,
 				1A0000050000000000000001 /* EventListView.swift in Sources */,
 				1A0000060000000000000001 /* EditEventView.swift in Sources */,
+				1A0000080000000000000001 /* PlanItem.swift in Sources */,
+				1A0000090000000000000001 /* PlanListView.swift in Sources */,
+				1A0000100000000000000001 /* EditPlanItemView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
